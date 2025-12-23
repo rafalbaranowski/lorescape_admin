@@ -8,6 +8,8 @@ import { SearchBox } from './SearchBox';
 import { RenameModal } from './RenameModal';
 import { BulkDeleteModal } from './BulkDeleteModal';
 import { FloatingActionBar } from './FloatingActionBar';
+import { PaginationControls } from './PaginationControls';
+import { PageLimitSelector } from './PageLimitSelector';
 import type { AdminStats, MapData, ApiResponse } from '../types';
 import { apiFetch } from '../utils/api';
 
@@ -29,6 +31,8 @@ export function Dashboard() {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [totalCount, setTotalCount] = useState(0);
 
+  const totalPages = Math.max(1, Math.ceil(totalCount / itemsPerPage));
+
   const loadData = async () => {
     if (!token) return;
     setLoading(true);
@@ -42,14 +46,10 @@ export function Dashboard() {
       const fetchedMaps = mapsData.data || [];
       setMaps(fetchedMaps);
 
-      // Backend now provides totalCount in the response (based on user info)
-      // I'll assume the response structure is updated to include metadata
-      // For now, I'll check if metadata exists, otherwise fallback to array length
       const metadata = (mapsData as any).metadata;
       if (metadata) {
         setTotalCount(metadata.totalCount);
       } else {
-        // Fallback for backward compatibility if backend hasn't updated yet
         setTotalCount(fetchedMaps.length);
       }
 
@@ -71,6 +71,16 @@ export function Dashboard() {
   useEffect(() => {
     loadData();
   }, [token, currentPage, itemsPerPage]);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLimitChange = (limit: number) => {
+    setItemsPerPage(limit);
+    setCurrentPage(1);
+  };
 
   const handleSelect = (id: string, shiftKey: boolean) => {
     setSelectedIds(prev => {
@@ -226,28 +236,46 @@ export function Dashboard() {
       <div className="container" style={{ maxWidth: '1400px', margin: '0 auto', padding: '20px', paddingBottom: '80px' }}>
         <StatsBar stats={stats} />
         
-        <div className="controls" style={{ display: 'flex', gap: '12px', marginBottom: '20px', flexWrap: 'wrap' }}>
+        <div className="controls" style={{ display: 'flex', gap: '12px', marginBottom: '20px', flexWrap: 'wrap', alignItems: 'center' }}>
           <SearchBox value={searchQuery} onChange={setSearchQuery} placeholder="Search maps..." />
+          <PageLimitSelector value={itemsPerPage} onChange={handleLimitChange} />
           <button className="btn btn-primary" onClick={loadData}>
             <i className="fas fa-sync"></i> Refresh
           </button>
         </div>
+
+        {!loading && totalPages > 1 && (
+          <PaginationControls 
+            currentPage={currentPage} 
+            totalPages={totalPages} 
+            onPageChange={handlePageChange} 
+          />
+        )}
 
         {loading ? (
           <div className="loading" style={{ display: 'flex', justifyContent: 'center', padding: '60px', color: 'var(--text-secondary)' }}>
             <i className="fas fa-spinner fa-spin fa-2x"></i>
           </div>
         ) : (
-          <MapTable 
-            maps={filteredMaps} 
-            selectedIds={selectedIds}
-            onSelect={handleSelect}
-            onSelectAll={handleSelectAll}
-            onRename={(map) => setRenamingMap(map)}
-            onDelete={handleDelete}
-            onDownload={handleDownload}
-            onShare={handleShare}
-          />
+          <>
+            <MapTable 
+              maps={filteredMaps} 
+              selectedIds={selectedIds}
+              onSelect={handleSelect}
+              onSelectAll={handleSelectAll}
+              onRename={(map) => setRenamingMap(map)}
+              onDelete={handleDelete}
+              onDownload={handleDownload}
+              onShare={handleShare}
+            />
+            {totalPages > 1 && (
+              <PaginationControls 
+                currentPage={currentPage} 
+                totalPages={totalPages} 
+                onPageChange={handlePageChange} 
+              />
+            )}
+          </>
         )}
 
         <RenameModal 

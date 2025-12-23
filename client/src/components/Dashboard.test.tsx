@@ -89,6 +89,80 @@ describe('Dashboard Selection Logic', () => {
     rowCheckboxes.forEach(cb => expect(cb).not.toBeChecked());
   });
 
+  it('reloads data when page changes', async () => {
+    // This test will be more meaningful once PaginationControls are implemented
+    // For now, we verify that apiFetch was called with the initial page and limit
+    
+    render(
+      <ThemeProvider>
+        <ToastProvider>
+          <Dashboard />
+        </ToastProvider>
+      </ThemeProvider>
+    );
+
+    await waitFor(() => {
+      expect(apiFetch).toHaveBeenCalledWith('/maps', expect.any(String), expect.objectContaining({
+        params: expect.objectContaining({ page: 1, limit: 20 })
+      }));
+    });
+  });
+
+  it('navigates between pages', async () => {
+    // Mock 2 pages of data
+    (apiFetch as any).mockResolvedValue({ 
+      data: mockMaps,
+      metadata: { totalCount: 40 } 
+    });
+
+    render(
+      <ThemeProvider>
+        <ToastProvider>
+          <Dashboard />
+        </ToastProvider>
+      </ThemeProvider>
+    );
+
+    // Initial load
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledWith('/maps', expect.any(String), expect.objectContaining({
+      params: expect.objectContaining({ page: 1 })
+    })));
+
+    // Click Next
+    const nextButtons = screen.getAllByRole('button', { name: /next/i });
+    fireEvent.click(nextButtons[0]);
+
+    // Verify reload with Page 2
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledWith('/maps', expect.any(String), expect.objectContaining({
+      params: expect.objectContaining({ page: 2 })
+    })));
+  });
+
+  it('changes items per page', async () => {
+    (apiFetch as any).mockResolvedValue({ 
+      data: mockMaps,
+      metadata: { totalCount: 100 } 
+    });
+
+    render(
+      <ThemeProvider>
+        <ToastProvider>
+          <Dashboard />
+        </ToastProvider>
+      </ThemeProvider>
+    );
+
+    await waitFor(() => expect(screen.getByText('Map 1')).toBeInTheDocument());
+
+    const select = screen.getByRole('combobox');
+    fireEvent.change(select, { target: { value: '50' } });
+
+    // Verify reload with Limit 50 and Page 1
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledWith('/maps', expect.any(String), expect.objectContaining({
+      params: expect.objectContaining({ limit: 50, page: 1 })
+    })));
+  });
+
   it('selects a range of maps using Shift+Click', async () => {
     render(
       <ThemeProvider>
