@@ -15,10 +15,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   });
 
   const login = async (newToken: string) => {
-    // In a real scenario, we might validate the token here via an API call
-    // For now, we'll just set it
-    setToken(newToken);
-    localStorage.setItem('adminToken', newToken);
+    try {
+      // Validate token by attempting to fetch maps (a lightweight call)
+      const response = await fetch('https://lorescape-backend-api-rkbar-b3ee0646cdb7.herokuapp.com/api/admin/maps', {
+        headers: {
+          'X-Admin-Token': newToken
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error('Invalid admin token');
+      }
+
+      setToken(newToken);
+      localStorage.setItem('adminToken', newToken);
+    } catch (error) {
+      console.error('Authentication failed:', error);
+      throw error;
+    }
   };
 
   const logout = () => {

@@ -7,13 +7,18 @@ export function AuthScreen() {
   const [showToken, setShowToken] = useState(false);
   const { login } = useAuth();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!tokenInput.trim()) {
       alert('Please enter admin token');
       return;
     }
-    login(tokenInput.trim());
+    
+    try {
+      await login(tokenInput.trim());
+    } catch (error) {
+      alert('Authentication failed: Invalid token');
+    }
   };
 
   return (

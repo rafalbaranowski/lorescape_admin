@@ -1,9 +1,14 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { AuthScreen } from './AuthScreen';
 import { AuthProvider } from '../context/AuthContext';
 
 describe('AuthScreen', () => {
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn());
+    vi.stubGlobal('alert', vi.fn());
+  });
+
   it('renders login form', () => {
     render(
       <AuthProvider>
@@ -32,15 +37,50 @@ describe('AuthScreen', () => {
     expect(input.type).toBe('password');
   });
 
-  it('shows error for empty token', async () => {
-    // We would need a way to check for toasts, for now we just verify it doesn't crash
+  it('successful login calls fetch and sets token', async () => {
+    (fetch as any).mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ data: [] }),
+    });
+
     render(
       <AuthProvider>
         <AuthScreen />
       </AuthProvider>
     );
+
+    const input = screen.getByPlaceholderText(/Admin Token/i);
+    fireEvent.change(input, { target: { value: 'valid-token' } });
+    
     const loginButton = screen.getByRole('button', { name: /Login/i });
     fireEvent.click(loginButton);
-    // Future: check if showToast was called
+
+    await waitFor(() => {
+      expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/maps'), expect.objectContaining({
+        headers: { 'X-Admin-Token': 'valid-token' }
+      }));
+    });
+  });
+
+  it('failed login shows alert', async () => {
+    (fetch as any).mockResolvedValue({
+      ok: false,
+    });
+
+    render(
+      <AuthProvider>
+        <AuthScreen />
+      </AuthProvider>
+    );
+
+    const input = screen.getByPlaceholderText(/Admin Token/i);
+    fireEvent.change(input, { target: { value: 'invalid-token' } });
+    
+    const loginButton = screen.getByRole('button', { name: /Login/i });
+    fireEvent.click(loginButton);
+
+    await waitFor(() => {
+      expect(alert).toHaveBeenCalledWith(expect.stringContaining('Authentication failed'));
+    });
   });
 });
