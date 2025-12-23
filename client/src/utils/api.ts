@@ -14,5 +14,10 @@ export async function apiFetch<T>(endpoint: string, token: string, options: Requ
     throw new Error(`API Error: ${response.statusText}`);
   }
 
-  return response.json();
+  if (response.status === 204) {
+    return {} as T;
+  }
+
+  const text = await response.text();
+  return text ? JSON.parse(text) : {} as T;
 }
