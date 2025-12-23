@@ -3,6 +3,8 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { Dashboard } from './Dashboard';
 import { AuthProvider } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
+import { ThemeProvider } from '../context/ThemeContext';
+import { apiFetch } from '../utils/api';
 
 // Mock dependencies
 vi.mock('../utils/api', () => ({
@@ -23,8 +25,6 @@ vi.mock('../context/AuthContext', async () => {
   };
 });
 
-import { apiFetch } from '../utils/api';
-
 describe('Dashboard Selection Logic', () => {
   const mockMaps = [
     { id: '1', name: 'Map 1', tileCount: 10, sizeBytes: 100, createdAt: '', accessCount: 0 },
@@ -38,9 +38,11 @@ describe('Dashboard Selection Logic', () => {
 
   it('selects individual maps', async () => {
     render(
-      <ToastProvider>
-        <Dashboard />
-      </ToastProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <Dashboard />
+        </ToastProvider>
+      </ThemeProvider>
     );
 
     await waitFor(() => expect(screen.getByText('Map 1')).toBeInTheDocument());
@@ -66,9 +68,11 @@ describe('Dashboard Selection Logic', () => {
 
   it('selects all maps', async () => {
     render(
-      <ToastProvider>
-        <Dashboard />
-      </ToastProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <Dashboard />
+        </ToastProvider>
+      </ThemeProvider>
     );
 
     await waitFor(() => expect(screen.getByText('Map 1')).toBeInTheDocument());

@@ -18,10 +18,12 @@ export function Dashboard() {
   const [searchQuery, setSearchQuery] = useState('');
   
   const [renamingMap, setRenamingMap] = useState<MapData | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   const loadData = async () => {
     if (!token) return;
     setLoading(true);
+    setSelectedIds(new Set()); // Clear selection on refresh
     try {
       const mapsData = await apiFetch<ApiResponse<MapData[]>>('/maps', token);
       const fetchedMaps = mapsData.data || [];
@@ -45,6 +47,28 @@ export function Dashboard() {
   useEffect(() => {
     loadData();
   }, [token]);
+
+  const handleSelect = (id: string, shiftKey: boolean) => {
+    setSelectedIds(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(id)) {
+        newSet.delete(id);
+      } else {
+        newSet.add(id);
+      }
+      return newSet;
+    });
+  };
+
+  const handleSelectAll = (checked: boolean) => {
+    if (checked) {
+      // Select all currently visible (filtered) maps
+      const allIds = filteredMaps.map(m => m.id);
+      setSelectedIds(new Set(allIds));
+    } else {
+      setSelectedIds(new Set());
+    }
+  };
 
   const handleRename = async (id: string, newName: string) => {
     if (!token) return;
@@ -138,6 +162,9 @@ export function Dashboard() {
         ) : (
           <MapTable 
             maps={filteredMaps} 
+            selectedIds={selectedIds}
+            onSelect={handleSelect}
+            onSelectAll={handleSelectAll}
             onRename={(map) => setRenamingMap(map)}
             onDelete={handleDelete}
             onDownload={handleDownload}
