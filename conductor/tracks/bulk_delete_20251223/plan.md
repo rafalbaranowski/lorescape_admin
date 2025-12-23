@@ -29,7 +29,7 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 - [x] Task: Integrate FloatingActionBar into Dashboard layout (4c8e499)
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Action Bar & Selection UI Refinements' (Protocol in workflow.md)
 
-## Phase 4: Bulk Deletion Workflow
+## Phase 4: Bulk Deletion Workflow [checkpoint: 73a4b8d]
 *Goal: Implement the confirmation modal and the final deletion logic.*
 
 - [x] Task: Write Tests for BulkDeleteModal (457c66c)
