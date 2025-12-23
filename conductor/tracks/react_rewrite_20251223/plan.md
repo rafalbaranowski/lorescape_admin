@@ -40,7 +40,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 - [x] Task: Implement Refresh functionality for data re-fetching (c80fdc3)
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Map Management (Listing & Search)' (Protocol in workflow.md)
 
-## Phase 5: Map Operations & User Feedback
+## Phase 5: Map Operations & User Feedback [checkpoint: e6e19ab]
 *Goal: Implement active management features and feedback systems.*
 
 - [x] Task: Write Tests for Rename Modal and map action handlers (f8be547)
