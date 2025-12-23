@@ -88,4 +88,31 @@ describe('Dashboard Selection Logic', () => {
     fireEvent.click(selectAllCheckbox);
     rowCheckboxes.forEach(cb => expect(cb).not.toBeChecked());
   });
+
+  it('selects a range of maps using Shift+Click', async () => {
+    render(
+      <ThemeProvider>
+        <ToastProvider>
+          <Dashboard />
+        </ToastProvider>
+      </ThemeProvider>
+    );
+
+    await waitFor(() => expect(screen.getByText('Map 1')).toBeInTheDocument());
+
+    const checkboxes = screen.getAllByRole('checkbox');
+    // Map 1 is at index 1, Map 2 at index 2, Map 3 at index 3
+    
+    // Select Map 1 first (normally)
+    fireEvent.click(checkboxes[1]);
+    expect(checkboxes[1]).toBeChecked();
+
+    // Shift+Click Map 3
+    fireEvent.click(checkboxes[3], { shiftKey: true });
+
+    // Verify all in range are checked
+    expect(checkboxes[1]).toBeChecked();
+    expect(checkboxes[2]).toBeChecked();
+    expect(checkboxes[3]).toBeChecked();
+  });
 });
