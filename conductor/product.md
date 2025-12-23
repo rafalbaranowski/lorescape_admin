@@ -16,5 +16,6 @@ I want use typescript, bun to rewrite @admin.html and make small react app
     - **Renaming**: Update map metadata directly from the dashboard.
     - **Deletion**: Remove maps from the system with confirmation safeguards.
     - **Bulk Deletion**: Select multiple maps via checkboxes (including Shift+Click range selection) and delete them in a single operation.
+    - **Paginated Discovery**: Efficiently browse large map collections with server-side pagination and customizable items-per-page (20, 50, 100).
     - **Download**: Export map data (LSM format) for inspection or backup.
     - **Sharing**: Generate shareable links for maps to facilitate collaboration or troubleshooting.
