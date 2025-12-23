@@ -11,7 +11,9 @@ describe('PaginationControls', () => {
         onPageChange={() => {}} 
       />
     );
-    expect(screen.getByText(/Page 2 of 5/i)).toBeInTheDocument();
+    expect(screen.getByText(/Page/i)).toBeInTheDocument();
+    expect(screen.getByText(/2/i)).toBeInTheDocument();
+    expect(screen.getByText(/of 5/i)).toBeInTheDocument();
   });
 
   it('disables previous button on first page', () => {

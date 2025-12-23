@@ -1,0 +1,21 @@
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+}
+
+.page-info {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.page-info strong {
+  color: var(--text-primary);
+}
+
+.pagination-controls .btn {
+  padding: 8px 16px;
+  min-width: 100px;
+}
