@@ -1,23 +1,26 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import './AuthScreen.css';
 
 export function AuthScreen() {
   const [tokenInput, setTokenInput] = useState('');
   const [showToken, setShowToken] = useState(false);
   const { login } = useAuth();
+  const { showToast } = useToast();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!tokenInput.trim()) {
-      alert('Please enter admin token');
+      showToast('Please enter admin token', 'warning');
       return;
     }
     
     try {
       await login(tokenInput.trim());
+      showToast('Login successful', 'success');
     } catch (error) {
-      alert('Authentication failed: Invalid token');
+      showToast('Authentication failed: Invalid token', 'error');
     }
   };
 

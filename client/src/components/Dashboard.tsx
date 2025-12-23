@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { Header } from './Header';
 import { StatsBar } from './StatsBar';
 import { MapTable } from './MapTable';
@@ -10,6 +11,7 @@ import { apiFetch } from '../utils/api';
 
 export function Dashboard() {
   const { token } = useAuth();
+  const { showToast } = useToast();
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [maps, setMaps] = useState<MapData[]>([]);
   const [loading, setLoading] = useState(true);
@@ -34,6 +36,7 @@ export function Dashboard() {
       setStats(calculatedStats);
     } catch (error) {
       console.error('Failed to load dashboard data:', error);
+      showToast('Failed to load maps', 'error');
     } finally {
       setLoading(false);
     }
@@ -50,9 +53,10 @@ export function Dashboard() {
         method: 'PUT',
         body: JSON.stringify({ name: newName }),
       });
+      showToast('Map renamed successfully', 'success');
       loadData();
     } catch (error) {
-      alert('Failed to rename map');
+      showToast('Failed to rename map', 'error');
       throw error;
     }
   };
@@ -67,9 +71,10 @@ export function Dashboard() {
       await apiFetch(`/maps/${map.id}`, token, {
         method: 'DELETE',
       });
+      showToast('Map deleted successfully', 'success');
       loadData();
     } catch (error) {
-      alert('Failed to delete map');
+      showToast('Failed to delete map', 'error');
     }
   };
 
@@ -88,15 +93,16 @@ export function Dashboard() {
       a.click();
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
+      showToast('Download started', 'success');
     } catch (error) {
-      alert('Failed to download map');
+      showToast('Failed to download map', 'error');
     }
   };
 
   const handleShare = (map: MapData) => {
     const shareUrl = `${window.location.origin}/?share=${map.id}`;
     navigator.clipboard.writeText(shareUrl).then(() => {
-      alert('Share link copied to clipboard');
+      showToast('Share link copied to clipboard', 'success');
     }).catch(() => {
       prompt('Share link:', shareUrl);
     });

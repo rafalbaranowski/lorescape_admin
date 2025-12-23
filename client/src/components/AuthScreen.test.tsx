@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { AuthScreen } from './AuthScreen';
 import { AuthProvider } from '../context/AuthContext';
+import { ToastProvider } from '../context/ToastContext';
 
 describe('AuthScreen', () => {
   beforeEach(() => {
@@ -11,9 +12,11 @@ describe('AuthScreen', () => {
 
   it('renders login form', () => {
     render(
-      <AuthProvider>
-        <AuthScreen />
-      </AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <AuthScreen />
+        </AuthProvider>
+      </ToastProvider>
     );
     expect(screen.getByPlaceholderText(/Admin Token/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Login/i })).toBeInTheDocument();
@@ -21,9 +24,11 @@ describe('AuthScreen', () => {
 
   it('toggles token visibility', () => {
     render(
-      <AuthProvider>
-        <AuthScreen />
-      </AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <AuthScreen />
+        </AuthProvider>
+      </ToastProvider>
     );
     const input = screen.getByPlaceholderText(/Admin Token/i) as HTMLInputElement;
     const toggleButton = screen.getByTitle(/Show\/Hide password/i);
@@ -44,9 +49,11 @@ describe('AuthScreen', () => {
     });
 
     render(
-      <AuthProvider>
-        <AuthScreen />
-      </AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <AuthScreen />
+        </AuthProvider>
+      </ToastProvider>
     );
 
     const input = screen.getByPlaceholderText(/Admin Token/i);
@@ -62,15 +69,17 @@ describe('AuthScreen', () => {
     });
   });
 
-  it('failed login shows alert', async () => {
+  it('failed login shows toast', async () => {
     (fetch as any).mockResolvedValue({
       ok: false,
     });
 
     render(
-      <AuthProvider>
-        <AuthScreen />
-      </AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <AuthScreen />
+        </AuthProvider>
+      </ToastProvider>
     );
 
     const input = screen.getByPlaceholderText(/Admin Token/i);
@@ -80,7 +89,7 @@ describe('AuthScreen', () => {
     fireEvent.click(loginButton);
 
     await waitFor(() => {
-      expect(alert).toHaveBeenCalledWith(expect.stringContaining('Authentication failed'));
+      expect(screen.getByText(/Authentication failed/i)).toBeInTheDocument();
     });
   });
 });
