@@ -1,0 +1,40 @@
+# Plan - Pagination & Items Per Page
+
+## Track ID: pagination_20251223
+
+This plan outlines the implementation of server-side pagination for the map dashboard, including UI controls at the top and bottom of the list and an items-per-page selector.
+
+---
+
+## Phase 1: API Integration & State Management
+*Goal: Update data fetching logic to support paginated requests and manage pagination state.*
+
+- [x] Task: Write Tests for pagination query parameter logic in `apiFetch` and `Dashboard` (281cb7d)
+- [ ] Task: Update `Dashboard` state to include `currentPage` and `itemsPerPage`
+- [ ] Task: Modify `loadData` in `Dashboard` to pass `page` and `limit` to the API
+- [ ] Task: Update `Dashboard` to handle paginated response structure (data + metadata)
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: API Integration & State Management' (Protocol in workflow.md)
+
+## Phase 2: Pagination UI Components
+*Goal: Create the reusable pagination control component.*
+
+- [ ] Task: Write Tests for `PaginationControls` component
+- [ ] Task: Implement `PaginationControls` component (Prev/Next buttons, page indicator)
+- [ ] Task: Add styles for pagination controls to match project guidelines
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Pagination UI Components' (Protocol in workflow.md)
+
+## Phase 3: Items Per Page Selector
+*Goal: Implement the dropdown to select maps per page.*
+
+- [ ] Task: Write Tests for `PageLimitSelector` component
+- [ ] Task: Implement `PageLimitSelector` dropdown (options: 20, 50, 100)
+- [ ] Task: Integrate `PageLimitSelector` into the dashboard layout
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Items Per Page Selector' (Protocol in workflow.md)
+
+## Phase 4: Integration & Layout Refinement
+*Goal: Finalize the dashboard layout with controls at top and bottom.*
+
+- [ ] Task: Integrate `PaginationControls` above and below the `MapTable`
+- [ ] Task: Ensure "Select All" logic remains scoped to the current visible page
+- [ ] Task: Refine responsive layout for pagination controls on smaller screens
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Integration & Layout Refinement' (Protocol in workflow.md)
