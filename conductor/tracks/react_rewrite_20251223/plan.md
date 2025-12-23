@@ -18,7 +18,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 *Goal: Implement the gatekeeper functionality to secure the admin panel.*
 
 - [x] Task: Write Tests for Authentication logic and AuthScreen component (cc78fb0)
-- [ ] Task: Implement Authentication Screen with Token visibility toggle
+- [x] Task: Implement Authentication Screen with Token visibility toggle (8264e53)
 - [ ] Task: Implement Auth Hook to manage token persistence and API validation
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Authentication & Secure Access' (Protocol in workflow.md)
 
