@@ -14,7 +14,7 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 - [x] Task: Implement basic selection state in Dashboard (toggle individual, toggle all) (eb1e64b)
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Multi-Selection Foundation' (Protocol in workflow.md)
 
-## Phase 2: Advanced Selection (Shift+Click)
+## Phase 2: Advanced Selection (Shift+Click) [checkpoint: 2a2d869]
 *Goal: Enable range selection for better user experience.*
 
 - [x] Task: Write Tests for range selection logic (6032b33)
