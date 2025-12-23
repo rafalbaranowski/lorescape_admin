@@ -36,7 +36,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 
 - [x] Task: Write Tests for MapTable component and Search filtering logic (f68e38a)
 - [x] Task: Implement Search input with real-time filtering (2f30cf5)
-- [ ] Task: Implement MapTable with sorting and responsive layout
+- [x] Task: Implement MapTable with sorting and responsive layout (24a271e)
 - [ ] Task: Implement Refresh functionality for data re-fetching
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Map Management (Listing & Search)' (Protocol in workflow.md)
 
