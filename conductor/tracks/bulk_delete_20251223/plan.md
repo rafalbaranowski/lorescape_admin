@@ -32,7 +32,7 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 ## Phase 4: Bulk Deletion Workflow
 *Goal: Implement the confirmation modal and the final deletion logic.*
 
-- [ ] Task: Write Tests for BulkDeleteModal
+- [x] Task: Write Tests for BulkDeleteModal (457c66c)
 - [ ] Task: Implement BulkDeleteModal listing selected maps
 - [ ] Task: Implement bulk deletion API logic (iterative calls) and refresh handling
 - [ ] Task: Integrate BulkDeleteModal and final logic into Dashboard
