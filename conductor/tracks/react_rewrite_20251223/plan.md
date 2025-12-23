@@ -31,7 +31,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 - [x] Task: Implement StatsBar with dynamic data from API (e301348)
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Dashboard Layout & Stats Monitoring' (Protocol in workflow.md)
 
-## Phase 4: Map Management (Listing & Search)
+## Phase 4: Map Management (Listing & Search) [checkpoint: e7d7554]
 *Goal: Create the main data interface for browsing and searching maps.*
 
 - [x] Task: Write Tests for MapTable component and Search filtering logic (f68e38a)
