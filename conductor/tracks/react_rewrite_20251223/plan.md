@@ -34,7 +34,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 ## Phase 4: Map Management (Listing & Search)
 *Goal: Create the main data interface for browsing and searching maps.*
 
-- [ ] Task: Write Tests for MapTable component and Search filtering logic
+- [x] Task: Write Tests for MapTable component and Search filtering logic (f68e38a)
 - [ ] Task: Implement Search input with real-time filtering
 - [ ] Task: Implement MapTable with sorting and responsive layout
 - [ ] Task: Implement Refresh functionality for data re-fetching
