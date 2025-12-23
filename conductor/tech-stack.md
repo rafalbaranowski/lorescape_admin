@@ -7,9 +7,9 @@
 - **Icons**: Font Awesome 6.4.0
 
 ## Tools & Runtime
-- **Runtime**: Bun
-- **Package Manager**: Bun
-- **Build Tool**: Bun Bundler
+- **Runtime**: Node.js
+- **Package Manager**: npm
+- **Build Tool**: Vite (npm)
 - **Version Control**: Git
 
 ## Backend Integration
