@@ -26,7 +26,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 *Goal: Build the main shell and the system-wide statistics view.*
 
 - [x] Task: Write Tests for Header and Layout components (280cb65)
-- [ ] Task: Implement Header with Theme Toggle and Navigation
+- [x] Task: Implement Header with Theme Toggle and Navigation (1ed99f7)
 - [ ] Task: Write Tests for StatsBar component and formatting utilities
 - [ ] Task: Implement StatsBar with dynamic data from API
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Dashboard Layout & Stats Monitoring' (Protocol in workflow.md)
