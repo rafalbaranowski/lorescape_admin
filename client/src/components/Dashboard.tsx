@@ -6,6 +6,7 @@ import { StatsBar } from './StatsBar';
 import { MapTable } from './MapTable';
 import { SearchBox } from './SearchBox';
 import { RenameModal } from './RenameModal';
+import { FloatingActionBar } from './FloatingActionBar';
 import type { AdminStats, MapData, ApiResponse } from '../types';
 import { apiFetch } from '../utils/api';
 
@@ -167,7 +168,7 @@ export function Dashboard() {
   return (
     <div className="dashboard-container">
       <Header />
-      <div className="container" style={{ maxWidth: '1400px', margin: '0 auto', padding: '20px' }}>
+      <div className="container" style={{ maxWidth: '1400px', margin: '0 auto', padding: '20px', paddingBottom: '80px' }}>
         <StatsBar stats={stats} />
         
         <div className="controls" style={{ display: 'flex', gap: '12px', marginBottom: '20px', flexWrap: 'wrap' }}>
@@ -199,6 +200,15 @@ export function Dashboard() {
           isOpen={!!renamingMap}
           onClose={() => setRenamingMap(null)}
           onSave={handleRename}
+        />
+
+        <FloatingActionBar 
+          selectedCount={selectedIds.size}
+          onClear={() => setSelectedIds(new Set())}
+          onDelete={() => {
+            // Placeholder for next phase
+            alert('Bulk delete triggered');
+          }}
         />
       </div>
     </div>
