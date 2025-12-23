@@ -27,7 +27,7 @@ This plan outlines the implementation of server-side pagination for the map dash
 *Goal: Implement the dropdown to select maps per page.*
 
 - [x] Task: Write Tests for `PageLimitSelector` component (1c3b933)
-- [ ] Task: Implement `PageLimitSelector` dropdown (options: 20, 50, 100)
+- [x] Task: Implement `PageLimitSelector` dropdown (options: 20, 50, 100) (c64d3e9)
 - [ ] Task: Integrate `PageLimitSelector` into the dashboard layout
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Items Per Page Selector' (Protocol in workflow.md)
 
