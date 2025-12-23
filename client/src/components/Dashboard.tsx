@@ -108,6 +108,36 @@ export function Dashboard() {
     }
   };
 
+  const handleBulkDelete = async () => {
+    if (!token || selectedIds.size === 0) return;
+    
+    const idsToDelete = Array.from(selectedIds);
+    let successCount = 0;
+    let failCount = 0;
+
+    for (const id of idsToDelete) {
+      try {
+        await apiFetch(`/maps/${id}`, token, {
+          method: 'DELETE',
+        });
+        successCount++;
+      } catch (error) {
+        console.error(`Failed to delete map ${id}:`, error);
+        failCount++;
+      }
+    }
+
+    if (successCount > 0) {
+      showToast(`Successfully deleted ${successCount} maps`, 'success');
+    }
+    if (failCount > 0) {
+      showToast(`Failed to delete ${failCount} maps`, 'error');
+    }
+
+    setSelectedIds(new Set());
+    loadData();
+  };
+
   const handleDelete = async (map: MapData) => {
     if (!token) return;
     if (!window.confirm(`Are you sure you want to delete "${map.name || 'this map'}"?\n\nThis action cannot be undone.`)) {
