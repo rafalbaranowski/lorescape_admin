@@ -19,11 +19,13 @@ export function Dashboard() {
   
   const [renamingMap, setRenamingMap] = useState<MapData | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [lastSelectedId, setLastSelectedId] = useState<string | null>(null);
 
   const loadData = async () => {
     if (!token) return;
     setLoading(true);
     setSelectedIds(new Set()); // Clear selection on refresh
+    setLastSelectedId(null);
     try {
       const mapsData = await apiFetch<ApiResponse<MapData[]>>('/maps', token);
       const fetchedMaps = mapsData.data || [];
@@ -51,13 +53,32 @@ export function Dashboard() {
   const handleSelect = (id: string, shiftKey: boolean) => {
     setSelectedIds(prev => {
       const newSet = new Set(prev);
-      if (newSet.has(id)) {
-        newSet.delete(id);
+      
+      if (shiftKey && lastSelectedId && lastSelectedId !== id) {
+        // Range selection
+        const mapIds = filteredMaps.map(m => m.id);
+        const start = mapIds.indexOf(lastSelectedId);
+        const end = mapIds.indexOf(id);
+        
+        if (start !== -1 && end !== -1) {
+          const [min, max] = start < end ? [start, end] : [end, start];
+          const rangeIds = mapIds.slice(min, max + 1);
+          
+          // If the item we clicked is currently selected, we are likely trying to deselect a range
+          // but shift-selection is usually additive. Standard behavior is to select the range.
+          rangeIds.forEach(rangeId => newSet.add(rangeId));
+        }
       } else {
-        newSet.add(id);
+        // Individual toggle
+        if (newSet.has(id)) {
+          newSet.delete(id);
+        } else {
+          newSet.add(id);
+        }
       }
       return newSet;
     });
+    setLastSelectedId(id);
   };
 
   const handleSelectAll = (checked: boolean) => {
@@ -68,6 +89,7 @@ export function Dashboard() {
     } else {
       setSelectedIds(new Set());
     }
+    setLastSelectedId(null);
   };
 
   const handleRename = async (id: string, newName: string) => {
