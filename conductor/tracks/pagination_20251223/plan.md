@@ -11,8 +11,8 @@ This plan outlines the implementation of server-side pagination for the map dash
 
 - [x] Task: Write Tests for pagination query parameter logic in `apiFetch` and `Dashboard` (281cb7d)
 - [x] Task: Update `Dashboard` state to include `currentPage` and `itemsPerPage` (e7b0fbe)
-- [ ] Task: Modify `loadData` in `Dashboard` to pass `page` and `limit` to the API
-- [ ] Task: Update `Dashboard` to handle paginated response structure (data + metadata)
+- [x] Task: Modify `loadData` in `Dashboard` to pass `page` and `limit` to the API (b679a5d)
+- [x] Task: Update `Dashboard` to handle paginated response structure (data + metadata) (b679a5d)
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: API Integration & State Management' (Protocol in workflow.md)
 
 ## Phase 2: Pagination UI Components
