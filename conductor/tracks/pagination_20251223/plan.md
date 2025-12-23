@@ -6,7 +6,7 @@ This plan outlines the implementation of server-side pagination for the map dash
 
 ---
 
-## Phase 1: API Integration & State Management
+## Phase 1: API Integration & State Management [checkpoint: 1a1f4d8]
 *Goal: Update data fetching logic to support paginated requests and manage pagination state.*
 
 - [x] Task: Write Tests for pagination query parameter logic in `apiFetch` and `Dashboard` (281cb7d)
