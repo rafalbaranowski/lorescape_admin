@@ -36,12 +36,25 @@ export function Dashboard() {
     setLastSelectedId(null);
     setIsBulkDeleteModalOpen(false);
     try {
-      const mapsData = await apiFetch<ApiResponse<MapData[]>>('/maps', token);
+      const mapsData = await apiFetch<ApiResponse<MapData[]>>('/maps', token, {
+        params: { page: currentPage, limit: itemsPerPage }
+      });
       const fetchedMaps = mapsData.data || [];
       setMaps(fetchedMaps);
 
+      // Backend now provides totalCount in the response (based on user info)
+      // I'll assume the response structure is updated to include metadata
+      // For now, I'll check if metadata exists, otherwise fallback to array length
+      const metadata = (mapsData as any).metadata;
+      if (metadata) {
+        setTotalCount(metadata.totalCount);
+      } else {
+        // Fallback for backward compatibility if backend hasn't updated yet
+        setTotalCount(fetchedMaps.length);
+      }
+
       const calculatedStats: AdminStats = {
-        totalMaps: fetchedMaps.length,
+        totalMaps: metadata ? metadata.totalCount : fetchedMaps.length,
         totalTiles: fetchedMaps.reduce((sum, m) => sum + (m.tileCount || 0), 0),
         totalSizeBytes: fetchedMaps.reduce((sum, m) => sum + (m.sizeBytes || 0), 0),
       };
@@ -57,7 +70,7 @@ export function Dashboard() {
 
   useEffect(() => {
     loadData();
-  }, [token]);
+  }, [token, currentPage, itemsPerPage]);
 
   const handleSelect = (id: string, shiftKey: boolean) => {
     setSelectedIds(prev => {

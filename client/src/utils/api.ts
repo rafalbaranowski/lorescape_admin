@@ -1,10 +1,25 @@
 const BASE_URL = 'https://lorescape-backend-api-rkbar-b3ee0646cdb7.herokuapp.com/api/admin';
 
-export async function apiFetch<T>(endpoint: string, token: string, options: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${BASE_URL}${endpoint}`, {
-    ...options,
+export async function apiFetch<T>(
+  endpoint: string,
+  token: string,
+  options: RequestInit & { params?: Record<string, string | number | boolean> } = {}
+): Promise<T> {
+  const { params, ...fetchOptions } = options;
+  let url = `${BASE_URL}${endpoint}`;
+
+  if (params) {
+    const searchParams = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      searchParams.append(key, String(value));
+    });
+    url += `?${searchParams.toString()}`;
+  }
+
+  const response = await fetch(url, {
+    ...fetchOptions,
     headers: {
-      ...options.headers,
+      ...fetchOptions.headers,
       'X-Admin-Token': token,
       'Content-Type': 'application/json',
     },
