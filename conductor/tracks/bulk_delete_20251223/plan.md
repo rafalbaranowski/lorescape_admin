@@ -12,21 +12,21 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 - [x] Task: Write Tests for selection state logic in Dashboard (1b2e606)
 - [x] Task: Add checkbox column and "Select All" functionality to MapTable (3d5f0c8)
 - [x] Task: Implement basic selection state in Dashboard (toggle individual, toggle all) (eb1e64b)
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Multi-Selection Foundation' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Multi-Selection Foundation' (Protocol in workflow.md)
 
 ## Phase 2: Advanced Selection (Shift+Click) [checkpoint: 2a2d869]
 *Goal: Enable range selection for better user experience.*
 
 - [x] Task: Write Tests for range selection logic (6032b33)
 - [x] Task: Implement Shift+Click handler in MapTable to select ranges of maps (2cace9e)
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Advanced Selection (Shift+Click)' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Advanced Selection (Shift+Click)' (Protocol in workflow.md)
 
 ## Phase 3: Action Bar & Selection UI Refinements
 *Goal: Provide visual feedback and controls for the current selection.*
 
 - [x] Task: Write Tests for FloatingActionBar component (ec8e2b4)
 - [x] Task: Implement FloatingActionBar with "Delete Selected" and "Clear" buttons (61c38db)
-- [ ] Task: Integrate FloatingActionBar into Dashboard layout
+- [x] Task: Integrate FloatingActionBar into Dashboard layout (4c8e499)
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Action Bar & Selection UI Refinements' (Protocol in workflow.md)
 
 ## Phase 4: Bulk Deletion Workflow
