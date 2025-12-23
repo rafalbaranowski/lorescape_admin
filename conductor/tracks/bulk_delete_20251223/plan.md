@@ -10,7 +10,7 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 *Goal: Implement the UI and state management for selecting multiple maps.*
 
 - [x] Task: Write Tests for selection state logic in Dashboard (1b2e606)
-- [ ] Task: Add checkbox column and "Select All" functionality to MapTable
+- [x] Task: Add checkbox column and "Select All" functionality to MapTable (3d5f0c8)
 - [ ] Task: Implement basic selection state in Dashboard (toggle individual, toggle all)
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Multi-Selection Foundation' (Protocol in workflow.md)
 
