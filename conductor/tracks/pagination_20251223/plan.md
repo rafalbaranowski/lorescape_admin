@@ -23,7 +23,7 @@ This plan outlines the implementation of server-side pagination for the map dash
 - [x] Task: Add styles for pagination controls to match project guidelines (ddcf49e)
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Pagination UI Components' (Protocol in workflow.md)
 
-## Phase 3: Items Per Page Selector
+## Phase 3: Items Per Page Selector [checkpoint: 889e8d0]
 *Goal: Implement the dropdown to select maps per page.*
 
 - [x] Task: Write Tests for `PageLimitSelector` component (1c3b933)
