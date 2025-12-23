@@ -15,7 +15,7 @@ describe('StatsBar', () => {
     expect(screen.getByText('10')).toBeInTheDocument();
     expect(screen.getByText('Total Maps')).toBeInTheDocument();
     
-    expect(screen.getByText('5,000')).toBeInTheDocument();
+    expect(screen.getByText('5000')).toBeInTheDocument();
     expect(screen.getByText('Total Tiles')).toBeInTheDocument();
     
     expect(screen.getByText('1 MB')).toBeInTheDocument();
