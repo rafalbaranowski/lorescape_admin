@@ -1,0 +1,50 @@
+# Plan - Rewrite Admin Panel as React Application
+
+## Track ID: react_rewrite_20251223
+
+This plan outlines the migration of the Lorescape Map Admin Panel to a React/TypeScript application using Bun.
+
+---
+
+## Phase 1: Project Initialization & Foundation
+*Goal: Scaffold the project and establish the design system.*
+
+- [ ] Task: Initialize React project with Bun and TypeScript
+- [ ] Task: Set up core project structure (components, hooks, styles, utils)
+- [ ] Task: Implement Global Theme System (Light/Dark mode) and Global Styles
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Initialization & Foundation' (Protocol in workflow.md)
+
+## Phase 2: Authentication & Secure Access
+*Goal: Implement the gatekeeper functionality to secure the admin panel.*
+
+- [ ] Task: Write Tests for Authentication logic and AuthScreen component
+- [ ] Task: Implement Authentication Screen with Token visibility toggle
+- [ ] Task: Implement Auth Hook to manage token persistence and API validation
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Authentication & Secure Access' (Protocol in workflow.md)
+
+## Phase 3: Dashboard Layout & Stats Monitoring
+*Goal: Build the main shell and the system-wide statistics view.*
+
+- [ ] Task: Write Tests for Header and Layout components
+- [ ] Task: Implement Header with Theme Toggle and Navigation
+- [ ] Task: Write Tests for StatsBar component and formatting utilities
+- [ ] Task: Implement StatsBar with dynamic data from API
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Dashboard Layout & Stats Monitoring' (Protocol in workflow.md)
+
+## Phase 4: Map Management (Listing & Search)
+*Goal: Create the main data interface for browsing and searching maps.*
+
+- [ ] Task: Write Tests for MapTable component and Search filtering logic
+- [ ] Task: Implement Search input with real-time filtering
+- [ ] Task: Implement MapTable with sorting and responsive layout
+- [ ] Task: Implement Refresh functionality for data re-fetching
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Map Management (Listing & Search)' (Protocol in workflow.md)
+
+## Phase 5: Map Operations & User Feedback
+*Goal: Implement active management features and feedback systems.*
+
+- [ ] Task: Write Tests for Rename Modal and map action handlers
+- [ ] Task: Implement Rename Modal with validation and API integration
+- [ ] Task: Implement Download, Share Link, and Delete (with confirmation) features
+- [ ] Task: Implement Toast notification system for feedback
+- [ ] Task: Conductor - User Manual Verification 'Phase 5: Map Operations & User Feedback' (Protocol in workflow.md)

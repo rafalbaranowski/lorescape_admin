@@ -1,0 +1,8 @@
+{
+  "track_id": "react_rewrite_20251223",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2025-12-23T19:17:00Z",
+  "updated_at": "2025-12-23T19:17:00Z",
+  "description": "Rewrite Admin Panel as React Application"
+}
