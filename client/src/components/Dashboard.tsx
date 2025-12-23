@@ -4,6 +4,7 @@ import { Header } from './Header';
 import { StatsBar } from './StatsBar';
 import { MapTable } from './MapTable';
 import { SearchBox } from './SearchBox';
+import { RenameModal } from './RenameModal';
 import type { AdminStats, MapData, ApiResponse } from '../types';
 import { apiFetch } from '../utils/api';
 
@@ -13,6 +14,8 @@ export function Dashboard() {
   const [maps, setMaps] = useState<MapData[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  
+  const [renamingMap, setRenamingMap] = useState<MapData | null>(null);
 
   const loadData = async () => {
     if (!token) return;
@@ -39,6 +42,65 @@ export function Dashboard() {
   useEffect(() => {
     loadData();
   }, [token]);
+
+  const handleRename = async (id: string, newName: string) => {
+    if (!token) return;
+    try {
+      await apiFetch(`/maps/${id}`, token, {
+        method: 'PUT',
+        body: JSON.stringify({ name: newName }),
+      });
+      loadData();
+    } catch (error) {
+      alert('Failed to rename map');
+      throw error;
+    }
+  };
+
+  const handleDelete = async (map: MapData) => {
+    if (!token) return;
+    if (!window.confirm(`Are you sure you want to delete "${map.name || 'this map'}"?\n\nThis action cannot be undone.`)) {
+      return;
+    }
+
+    try {
+      await apiFetch(`/maps/${map.id}`, token, {
+        method: 'DELETE',
+      });
+      loadData();
+    } catch (error) {
+      alert('Failed to delete map');
+    }
+  };
+
+  const handleDownload = async (map: MapData) => {
+    if (!token) return;
+    try {
+      const response = await fetch(`https://lorescape-backend-api-rkbar-b3ee0646cdb7.herokuapp.com/api/admin/maps/${map.id}/download?adminToken=${encodeURIComponent(token)}`);
+      if (!response.ok) throw new Error('Download failed');
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `map_${map.id}.lsm`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      alert('Failed to download map');
+    }
+  };
+
+  const handleShare = (map: MapData) => {
+    const shareUrl = `${window.location.origin}/?share=${map.id}`;
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      alert('Share link copied to clipboard');
+    }).catch(() => {
+      prompt('Share link:', shareUrl);
+    });
+  };
 
   const filteredMaps = useMemo(() => {
     if (!searchQuery) return maps;
@@ -70,13 +132,19 @@ export function Dashboard() {
         ) : (
           <MapTable 
             maps={filteredMaps} 
-            // Handlers will be implemented in the next phase
-            onRename={() => {}}
-            onDelete={() => {}}
-            onDownload={() => {}}
-            onShare={() => {}}
+            onRename={(map) => setRenamingMap(map)}
+            onDelete={handleDelete}
+            onDownload={handleDownload}
+            onShare={handleShare}
           />
         )}
+
+        <RenameModal 
+          map={renamingMap}
+          isOpen={!!renamingMap}
+          onClose={() => setRenamingMap(null)}
+          onSave={handleRename}
+        />
       </div>
     </div>
   );
