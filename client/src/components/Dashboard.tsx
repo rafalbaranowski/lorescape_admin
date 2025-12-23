@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Header } from './Header';
@@ -46,15 +46,17 @@ export function Dashboard() {
       const fetchedMaps = mapsData.data || [];
       setMaps(fetchedMaps);
 
-      const metadata = (mapsData as any).metadata;
-      if (metadata) {
-        setTotalCount(metadata.totalCount);
+      // Backend response uses 'pagination' key
+      const pagination = (mapsData as any).pagination;
+      if (pagination) {
+        setTotalCount(pagination.total);
       } else {
+        // Fallback for backward compatibility
         setTotalCount(fetchedMaps.length);
       }
 
       const calculatedStats: AdminStats = {
-        totalMaps: metadata ? metadata.totalCount : fetchedMaps.length,
+        totalMaps: pagination ? pagination.total : fetchedMaps.length,
         totalTiles: fetchedMaps.reduce((sum, m) => sum + (m.tileCount || 0), 0),
         totalSizeBytes: fetchedMaps.reduce((sum, m) => sum + (m.sizeBytes || 0), 0),
       };

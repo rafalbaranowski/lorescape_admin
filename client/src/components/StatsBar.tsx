@@ -1,4 +1,3 @@
-import React from 'react';
 import { formatBytes } from '../utils/formatters';
 import type { AdminStats } from '../types';
 import './StatsBar.css';

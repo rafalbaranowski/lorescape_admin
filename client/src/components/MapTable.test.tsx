@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MapTable } from './MapTable';
-import { MapData } from '../types';
+import type { MapData } from '../types';
 
 const mockMaps: MapData[] = [
   {

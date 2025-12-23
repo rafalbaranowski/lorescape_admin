@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { Dashboard } from './Dashboard';
-import { AuthProvider } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
 import { ThemeProvider } from '../context/ThemeContext';
 import { apiFetch } from '../utils/api';
@@ -112,7 +111,7 @@ describe('Dashboard Selection Logic', () => {
     // Mock 2 pages of data
     (apiFetch as any).mockResolvedValue({ 
       data: mockMaps,
-      metadata: { totalCount: 40 } 
+      pagination: { total: 40, totalPages: 2, page: 1, limit: 20 } 
     });
 
     render(
@@ -141,7 +140,7 @@ describe('Dashboard Selection Logic', () => {
   it('changes items per page', async () => {
     (apiFetch as any).mockResolvedValue({ 
       data: mockMaps,
-      metadata: { totalCount: 100 } 
+      pagination: { total: 100, totalPages: 5, page: 1, limit: 20 } 
     });
 
     render(

@@ -1,4 +1,3 @@
-import React from 'react';
 import type { MapData } from '../types';
 import { formatBytes, formatDate } from '../utils/formatters';
 import './MapTable.css';
@@ -80,7 +79,7 @@ export function MapTable({ maps, selectedIds, onSelect, onSelectAll, onRename, o
                 <input 
                   type="checkbox" 
                   checked={selectedIds?.has(map.id) || false}
-                  onChange={(e) => {
+                  onChange={() => {
                     // React events are synthetic, we need the native event for shiftKey check in the handler
                     // But onChange doesn't give mouse event info easily. 
                     // Better to use onClick on the input or just pass the logic up if possible.

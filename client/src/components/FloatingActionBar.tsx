@@ -1,4 +1,4 @@
-import React from 'react';
+
 import './FloatingActionBar.css';
 
 interface FloatingActionBarProps {
