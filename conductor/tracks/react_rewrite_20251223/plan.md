@@ -43,7 +43,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 ## Phase 5: Map Operations & User Feedback
 *Goal: Implement active management features and feedback systems.*
 
-- [ ] Task: Write Tests for Rename Modal and map action handlers
+- [x] Task: Write Tests for Rename Modal and map action handlers (f8be547)
 - [ ] Task: Implement Rename Modal with validation and API integration
 - [ ] Task: Implement Download, Share Link, and Delete (with confirmation) features
 - [ ] Task: Implement Toast notification system for feedback
