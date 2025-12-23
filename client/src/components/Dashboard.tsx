@@ -24,6 +24,11 @@ export function Dashboard() {
   const [lastSelectedId, setLastSelectedId] = useState<string | null>(null);
   const [isBulkDeleteModalOpen, setIsBulkDeleteModalOpen] = useState(false);
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(20);
+  const [totalCount, setTotalCount] = useState(0);
+
   const loadData = async () => {
     if (!token) return;
     setLoading(true);
