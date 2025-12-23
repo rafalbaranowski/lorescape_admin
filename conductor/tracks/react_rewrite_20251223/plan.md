@@ -14,7 +14,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 - [x] Task: Implement Global Theme System (Light/Dark mode) and Global Styles (26cbd46)
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Initialization & Foundation' (Protocol in workflow.md)
 
-## Phase 2: Authentication & Secure Access
+## Phase 2: Authentication & Secure Access [checkpoint: 55ec891]
 *Goal: Implement the gatekeeper functionality to secure the admin panel.*
 
 - [x] Task: Write Tests for Authentication logic and AuthScreen component (cc78fb0)
