@@ -24,7 +24,7 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 ## Phase 3: Action Bar & Selection UI Refinements
 *Goal: Provide visual feedback and controls for the current selection.*
 
-- [ ] Task: Write Tests for FloatingActionBar component
+- [x] Task: Write Tests for FloatingActionBar component (ec8e2b4)
 - [ ] Task: Implement FloatingActionBar with "Delete Selected" and "Clear" buttons
 - [ ] Task: Integrate FloatingActionBar into Dashboard layout
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Action Bar & Selection UI Refinements' (Protocol in workflow.md)
