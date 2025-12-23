@@ -6,7 +6,7 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 
 ---
 
-## Phase 1: Multi-Selection Foundation
+## Phase 1: Multi-Selection Foundation [checkpoint: c142d53]
 *Goal: Implement the UI and state management for selecting multiple maps.*
 
 - [x] Task: Write Tests for selection state logic in Dashboard (1b2e606)
