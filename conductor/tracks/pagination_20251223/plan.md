@@ -31,7 +31,7 @@ This plan outlines the implementation of server-side pagination for the map dash
 - [ ] Task: Integrate `PageLimitSelector` into the dashboard layout
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Items Per Page Selector' (Protocol in workflow.md)
 
-## Phase 4: Integration & Layout Refinement
+## Phase 4: Integration & Layout Refinement [checkpoint: 36c1b39]
 *Goal: Finalize the dashboard layout with controls at top and bottom.*
 
 - [x] Task: Integrate `PaginationControls` above and below the `MapTable` (1a40f65)
