@@ -11,7 +11,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 
 - [x] Task: Initialize React project with Bun and TypeScript (9997d7b)
 - [x] Task: Set up core project structure (components, hooks, styles, utils) (32241c9)
-- [ ] Task: Implement Global Theme System (Light/Dark mode) and Global Styles
+- [x] Task: Implement Global Theme System (Light/Dark mode) and Global Styles (26cbd46)
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Project Initialization & Foundation' (Protocol in workflow.md)
 
 ## Phase 2: Authentication & Secure Access
