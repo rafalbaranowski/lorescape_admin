@@ -1,0 +1,39 @@
+# Plan - Bulk Map Deletion
+
+## Track ID: bulk_delete_20251223
+
+This plan outlines the implementation of bulk map deletion, including multi-selection UI, range selection logic, and a confirmation workflow.
+
+---
+
+## Phase 1: Multi-Selection Foundation
+*Goal: Implement the UI and state management for selecting multiple maps.*
+
+- [x] Task: Write Tests for selection state logic in Dashboard (1b2e606)
+- [ ] Task: Add checkbox column and "Select All" functionality to MapTable
+- [ ] Task: Implement basic selection state in Dashboard (toggle individual, toggle all)
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Multi-Selection Foundation' (Protocol in workflow.md)
+
+## Phase 2: Advanced Selection (Shift+Click)
+*Goal: Enable range selection for better user experience.*
+
+- [ ] Task: Write Tests for range selection logic
+- [ ] Task: Implement Shift+Click handler in MapTable to select ranges of maps
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Advanced Selection (Shift+Click)' (Protocol in workflow.md)
+
+## Phase 3: Action Bar & Selection UI Refinements
+*Goal: Provide visual feedback and controls for the current selection.*
+
+- [ ] Task: Write Tests for FloatingActionBar component
+- [ ] Task: Implement FloatingActionBar with "Delete Selected" and "Clear" buttons
+- [ ] Task: Integrate FloatingActionBar into Dashboard layout
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Action Bar & Selection UI Refinements' (Protocol in workflow.md)
+
+## Phase 4: Bulk Deletion Workflow
+*Goal: Implement the confirmation modal and the final deletion logic.*
+
+- [ ] Task: Write Tests for BulkDeleteModal
+- [ ] Task: Implement BulkDeleteModal listing selected maps
+- [ ] Task: Implement bulk deletion API logic (iterative calls) and refresh handling
+- [ ] Task: Integrate BulkDeleteModal and final logic into Dashboard
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Bulk Deletion Workflow' (Protocol in workflow.md)
