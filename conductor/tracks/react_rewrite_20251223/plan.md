@@ -22,7 +22,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 - [x] Task: Implement Auth Hook to manage token persistence and API validation (d7cb293)
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Authentication & Secure Access' (Protocol in workflow.md)
 
-## Phase 3: Dashboard Layout & Stats Monitoring
+## Phase 3: Dashboard Layout & Stats Monitoring [checkpoint: 72e27b9]
 *Goal: Build the main shell and the system-wide statistics view.*
 
 - [x] Task: Write Tests for Header and Layout components (280cb65)
