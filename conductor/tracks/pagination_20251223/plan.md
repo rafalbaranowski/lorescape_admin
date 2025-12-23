@@ -15,7 +15,7 @@ This plan outlines the implementation of server-side pagination for the map dash
 - [x] Task: Update `Dashboard` to handle paginated response structure (data + metadata) (b679a5d)
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: API Integration & State Management' (Protocol in workflow.md)
 
-## Phase 2: Pagination UI Components
+## Phase 2: Pagination UI Components [checkpoint: 7ce7e0c]
 *Goal: Create the reusable pagination control component.*
 
 - [x] Task: Write Tests for `PaginationControls` component (50cde56)
