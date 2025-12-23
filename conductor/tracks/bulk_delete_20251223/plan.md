@@ -18,7 +18,7 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 *Goal: Enable range selection for better user experience.*
 
 - [x] Task: Write Tests for range selection logic (6032b33)
-- [ ] Task: Implement Shift+Click handler in MapTable to select ranges of maps
+- [x] Task: Implement Shift+Click handler in MapTable to select ranges of maps (2cace9e)
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Advanced Selection (Shift+Click)' (Protocol in workflow.md)
 
 ## Phase 3: Action Bar & Selection UI Refinements
