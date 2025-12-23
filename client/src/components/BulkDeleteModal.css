@@ -1,0 +1,33 @@
+.delete-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+
+.delete-item {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.delete-item:last-child {
+  border-bottom: none;
+}
+
+.delete-item .map-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.delete-item .map-id {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
