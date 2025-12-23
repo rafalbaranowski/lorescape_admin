@@ -45,6 +45,6 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 
 - [x] Task: Write Tests for Rename Modal and map action handlers (f8be547)
 - [x] Task: Implement Rename Modal with validation and API integration (4b7f467)
-- [ ] Task: Implement Download, Share Link, and Delete (with confirmation) features
+- [x] Task: Implement Download, Share Link, and Delete (with confirmation) features (56faa33)
 - [ ] Task: Implement Toast notification system for feedback
 - [ ] Task: Conductor - User Manual Verification 'Phase 5: Map Operations & User Feedback' (Protocol in workflow.md)
