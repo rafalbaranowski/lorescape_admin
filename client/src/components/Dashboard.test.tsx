@@ -23,6 +23,8 @@ vi.mock('../context/AuthContext', async () => {
   };
 });
 
+import { apiFetch } from '../utils/api';
+
 describe('Dashboard Selection Logic', () => {
   const mockMaps = [
     { id: '1', name: 'Map 1', tileCount: 10, sizeBytes: 100, createdAt: '', accessCount: 0 },
@@ -31,8 +33,7 @@ describe('Dashboard Selection Logic', () => {
   ];
 
   beforeEach(() => {
-    const { apiFetch } = require('../utils/api');
-    apiFetch.mockResolvedValue({ data: mockMaps });
+    (apiFetch as any).mockResolvedValue({ data: mockMaps });
   });
 
   it('selects individual maps', async () => {

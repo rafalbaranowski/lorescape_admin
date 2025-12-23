@@ -5,19 +5,28 @@ import './MapTable.css';
 
 interface MapTableProps {
   maps: MapData[];
+  selectedIds?: Set<string>;
+  onSelect?: (id: string, shiftKey: boolean) => void;
+  onSelectAll?: (checked: boolean) => void;
   onRename?: (map: MapData) => void;
   onDelete?: (map: MapData) => void;
   onDownload?: (map: MapData) => void;
   onShare?: (map: MapData) => void;
 }
 
-export function MapTable({ maps, onRename, onDelete, onDownload, onShare }: MapTableProps) {
+export function MapTable({ maps, selectedIds, onSelect, onSelectAll, onRename, onDelete, onDownload, onShare }: MapTableProps) {
+  const allSelected = maps.length > 0 && maps.every(map => selectedIds?.has(map.id));
+  const someSelected = maps.length > 0 && maps.some(map => selectedIds?.has(map.id));
+
   if (maps.length === 0) {
     return (
       <div className="table-container">
         <table>
           <thead>
             <tr>
+              <th style={{ width: '40px' }}>
+                <input type="checkbox" disabled />
+              </th>
               <th>Map Name</th>
               <th>ID</th>
               <th>Tiles</th>
@@ -29,7 +38,7 @@ export function MapTable({ maps, onRename, onDelete, onDownload, onShare }: MapT
           </thead>
           <tbody>
             <tr>
-              <td colSpan={7}>
+              <td colSpan={8}>
                 <div className="empty-state">
                   <i className="fas fa-inbox"></i>
                   <p>No maps found</p>
@@ -47,6 +56,14 @@ export function MapTable({ maps, onRename, onDelete, onDownload, onShare }: MapT
       <table>
         <thead>
           <tr>
+            <th style={{ width: '40px' }}>
+              <input 
+                type="checkbox" 
+                checked={allSelected}
+                ref={input => { if (input) input.indeterminate = someSelected && !allSelected }}
+                onChange={(e) => onSelectAll?.(e.target.checked)}
+              />
+            </th>
             <th>Map Name</th>
             <th>ID</th>
             <th>Tiles</th>
@@ -58,7 +75,20 @@ export function MapTable({ maps, onRename, onDelete, onDownload, onShare }: MapT
         </thead>
         <tbody>
           {maps.map((map) => (
-            <tr key={map.id}>
+            <tr key={map.id} className={selectedIds?.has(map.id) ? 'selected' : ''}>
+              <td>
+                <input 
+                  type="checkbox" 
+                  checked={selectedIds?.has(map.id) || false}
+                  onChange={(e) => {
+                    // React events are synthetic, we need the native event for shiftKey check in the handler
+                    // But onChange doesn't give mouse event info easily. 
+                    // Better to use onClick on the input or just pass the logic up if possible.
+                    // Actually, onClick is better for modifier keys.
+                  }}
+                  onClick={(e) => onSelect?.(map.id, e.nativeEvent.shiftKey)}
+                />
+              </td>
               <td>
                 <div className="map-name">{map.name || 'Unnamed Map'}</div>
               </td>
