@@ -1,6 +1,6 @@
 import React from 'react';
 import { formatBytes } from '../utils/formatters';
-import { AdminStats } from '../types';
+import type { AdminStats } from '../types';
 import './StatsBar.css';
 
 interface StatsBarProps {

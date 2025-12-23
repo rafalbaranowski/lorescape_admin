@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapData } from '../types';
+import type { MapData } from '../types';
 import { formatBytes, formatDate } from '../utils/formatters';
 import './MapTable.css';
 

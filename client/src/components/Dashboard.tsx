@@ -4,7 +4,7 @@ import { Header } from './Header';
 import { StatsBar } from './StatsBar';
 import { MapTable } from './MapTable';
 import { SearchBox } from './SearchBox';
-import { AdminStats, MapData, ApiResponse } from '../types';
+import type { AdminStats, MapData, ApiResponse } from '../types';
 import { apiFetch } from '../utils/api';
 
 export function Dashboard() {
