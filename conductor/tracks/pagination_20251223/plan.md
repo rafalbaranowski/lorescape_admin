@@ -34,7 +34,7 @@ This plan outlines the implementation of server-side pagination for the map dash
 ## Phase 4: Integration & Layout Refinement
 *Goal: Finalize the dashboard layout with controls at top and bottom.*
 
-- [ ] Task: Integrate `PaginationControls` above and below the `MapTable`
-- [ ] Task: Ensure "Select All" logic remains scoped to the current visible page
-- [ ] Task: Refine responsive layout for pagination controls on smaller screens
+- [x] Task: Integrate `PaginationControls` above and below the `MapTable` (1a40f65)
+- [x] Task: Ensure "Select All" logic remains scoped to the current visible page (1a40f65)
+- [x] Task: Refine responsive layout for pagination controls on smaller screens (1a40f65)
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Integration & Layout Refinement' (Protocol in workflow.md)
