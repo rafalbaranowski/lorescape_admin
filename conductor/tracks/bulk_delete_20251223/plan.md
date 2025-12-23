@@ -21,13 +21,13 @@ This plan outlines the implementation of bulk map deletion, including multi-sele
 - [x] Task: Implement Shift+Click handler in MapTable to select ranges of maps (2cace9e)
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Advanced Selection (Shift+Click)' (Protocol in workflow.md)
 
-## Phase 3: Action Bar & Selection UI Refinements
+## Phase 3: Action Bar & Selection UI Refinements [checkpoint: 717ad9f]
 *Goal: Provide visual feedback and controls for the current selection.*
 
 - [x] Task: Write Tests for FloatingActionBar component (ec8e2b4)
 - [x] Task: Implement FloatingActionBar with "Delete Selected" and "Clear" buttons (61c38db)
 - [x] Task: Integrate FloatingActionBar into Dashboard layout (4c8e499)
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Action Bar & Selection UI Refinements' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Action Bar & Selection UI Refinements' (Protocol in workflow.md)
 
 ## Phase 4: Bulk Deletion Workflow
 *Goal: Implement the confirmation modal and the final deletion logic.*
