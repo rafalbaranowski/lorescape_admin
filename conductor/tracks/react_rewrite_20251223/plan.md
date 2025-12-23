@@ -6,7 +6,7 @@ This plan outlines the migration of the Lorescape Map Admin Panel to a React/Typ
 
 ---
 
-## Phase 1: Project Initialization & Foundation
+## Phase 1: Project Initialization & Foundation [checkpoint: e1ce675]
 *Goal: Scaffold the project and establish the design system.*
 
 - [x] Task: Initialize React project with Bun and TypeScript (9997d7b)
