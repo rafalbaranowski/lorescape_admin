@@ -6,6 +6,7 @@ import { StatsBar } from './StatsBar';
 import { MapTable } from './MapTable';
 import { SearchBox } from './SearchBox';
 import { RenameModal } from './RenameModal';
+import { BulkDeleteModal } from './BulkDeleteModal';
 import { FloatingActionBar } from './FloatingActionBar';
 import type { AdminStats, MapData, ApiResponse } from '../types';
 import { apiFetch } from '../utils/api';
@@ -21,12 +22,14 @@ export function Dashboard() {
   const [renamingMap, setRenamingMap] = useState<MapData | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [lastSelectedId, setLastSelectedId] = useState<string | null>(null);
+  const [isBulkDeleteModalOpen, setIsBulkDeleteModalOpen] = useState(false);
 
   const loadData = async () => {
     if (!token) return;
     setLoading(true);
     setSelectedIds(new Set()); // Clear selection on refresh
     setLastSelectedId(null);
+    setIsBulkDeleteModalOpen(false);
     try {
       const mapsData = await apiFetch<ApiResponse<MapData[]>>('/maps', token);
       const fetchedMaps = mapsData.data || [];
@@ -195,6 +198,10 @@ export function Dashboard() {
     );
   }, [maps, searchQuery]);
 
+  const selectedMapsList = useMemo(() => {
+    return maps.filter(m => selectedIds.has(m.id));
+  }, [maps, selectedIds]);
+
   return (
     <div className="dashboard-container">
       <Header />
@@ -232,13 +239,17 @@ export function Dashboard() {
           onSave={handleRename}
         />
 
+        <BulkDeleteModal 
+          maps={selectedMapsList}
+          isOpen={isBulkDeleteModalOpen}
+          onClose={() => setIsBulkDeleteModalOpen(false)}
+          onConfirm={handleBulkDelete}
+        />
+
         <FloatingActionBar 
           selectedCount={selectedIds.size}
           onClear={() => setSelectedIds(new Set())}
-          onDelete={() => {
-            // Placeholder for next phase
-            alert('Bulk delete triggered');
-          }}
+          onDelete={() => setIsBulkDeleteModalOpen(true)}
         />
       </div>
     </div>
