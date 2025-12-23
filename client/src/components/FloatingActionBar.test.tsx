@@ -5,7 +5,8 @@ import { FloatingActionBar } from './FloatingActionBar';
 describe('FloatingActionBar', () => {
   it('renders correctly with selected count', () => {
     render(<FloatingActionBar selectedCount={5} onClear={() => {}} onDelete={() => {}} />);
-    expect(screen.getByText('5 items selected')).toBeInTheDocument();
+    expect(screen.getByText('5')).toBeInTheDocument();
+    expect(screen.getByText('items selected')).toBeInTheDocument();
     expect(screen.getByText('Delete Selected')).toBeInTheDocument();
     expect(screen.getByText('Clear Selection')).toBeInTheDocument();
   });
